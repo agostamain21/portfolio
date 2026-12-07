@@ -62,8 +62,35 @@ for (const [cat, folder] of Object.entries(SOURCES)) {
 }
 
 // Videos are listed by hand in content/videos.json (YouTube / Vimeo id, or a local .mp4 path)
+// YouTube thumbnails are downloaded once and optimized, so the grid never calls YouTube until a video is played
+async function ytThumb(id) {
+  for (const [name, crop] of [['maxresdefault', null], ['hqdefault', { left: 0, top: 45, width: 480, height: 270 }]]) {
+    const r = await fetch(`https://i.ytimg.com/vi/${id}/${name}.jpg`).catch(() => null);
+    if (r && r.ok) {
+      const buf = Buffer.from(await r.arrayBuffer());
+      return crop ? sharp(buf).extract(crop).toBuffer() : buf;
+    }
+  }
+  return null;
+}
+const VW = [480, 960, 1280];
 for (const v of videos) {
-  if (manifest.categories[v.category]) manifest.categories[v.category].push({ type: 'video', w: 1920, h: 1080, ...v });
+  if (!manifest.categories[v.category]) continue;
+  const item = { type: 'video', w: 1920, h: 1080, ...v };
+  if (v.youtube && !v.poster) {
+    const base = `media/${v.category}/yt-${v.youtube.replace(/[^A-Za-z0-9_-]/g, '')}`;
+    const widths = VW.filter((w) => fs.existsSync(path.join(ROOT, `${base}-${w}.webp`)));
+    if (widths.length !== VW.length) {
+      const buf = await ytThumb(v.youtube);
+      if (buf) {
+        fs.mkdirSync(path.join(OUT, v.category), { recursive: true });
+        for (const w of VW) await sharp(buf).resize({ width: w, withoutEnlargement: false }).webp({ quality: 78 }).toFile(path.join(ROOT, `${base}-${w}.webp`));
+        console.log('  thumb', v.youtube);
+        Object.assign(item, { base, widths: VW });
+      }
+    } else Object.assign(item, { base, widths: VW });
+  }
+  manifest.categories[v.category].push(item);
 }
 
 fs.mkdirSync(OUT, { recursive: true });

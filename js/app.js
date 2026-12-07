@@ -58,9 +58,10 @@ function show(c, scroll) {
         `<img src="${it.base}-${it.widths[0]}.webp" srcset="${srcset(it)}" sizes="${sizes}" width="${it.w}" height="${it.h}" alt="${esc(it.title)}" ` +
         `${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></button>`;
     }
-    const poster = it.poster || (it.youtube ? `https://i.ytimg.com/vi/${it.youtube}/maxresdefault.jpg` : '');
-    const media = poster
-      ? `<img src="${esc(poster)}" alt="" loading="lazy" decoding="async">`
+    const media = it.base
+      ? `<img src="${it.base}-${it.widths[0]}.webp" srcset="${srcset(it)}" sizes="${sizes}" width="1280" height="720" alt="" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+      : it.poster
+      ? `<img src="${esc(it.poster)}" alt="" loading="lazy" decoding="async">`
       : it.src ? `<video src="${esc(it.src)}#t=0.5" preload="metadata" muted playsinline></video>` : '';
     return `<button class="tile vid" style="--ar:${ar}" data-i="${i}" aria-label="Play ${esc(it.title || 'video')}">${media}<span class="play"></span><span class="cap">${esc(it.title || '')}</span></button>`;
   }).join('');
