@@ -1,8 +1,27 @@
 const CATS = [
-  { id: 'video',    label: 'Video',          sub: 'Films, edits and motion work.', cols: [1, 2, 2] },
-  { id: 'drone',    label: 'Drone',          sub: 'Aerial photography and cinematography.', cols: [1, 2, 2] },
-  { id: 'photo',    label: 'Photo',          sub: 'Portraits, events and moments in between.', cols: [2, 2, 3] },
-  { id: 'graphics', label: 'Graphic Design', sub: 'Social graphics, posters and branding.', cols: [2, 3, 3] },
+  { id: 'video', label: 'Video', sub: 'Films, edits and motion work.', cols: [1, 2, 2], subs: [
+    ['corporate', 'Corporate', 'Brand, training and business films.'],
+    ['social', 'Social Media', 'Short-form and vertical content built for feeds.'],
+    ['interviews', 'Interviews', 'Sit-downs and conversations.'],
+    ['hype', 'Hype', 'High-energy tributes and highlight films.'],
+    ['promotional', 'Promotional', 'Commercials, promos and intros.'],
+  ] },
+  { id: 'drone', label: 'Drone', sub: 'Aerial photography and cinematography.', cols: [1, 2, 2], subs: [
+    ['photo', 'Photo', 'Aerial stills.'],
+    ['video', 'Video', 'Aerial footage.'],
+  ] },
+  { id: 'photo', label: 'Photo', sub: 'Portraits, spaces and the city.', cols: [2, 2, 3], subs: [
+    ['real-estate', 'Real Estate', 'Listings shot to sell the space.'],
+    ['portraits', 'Portraits', 'People, in good light.'],
+    ['landscape', 'Landscape', 'Open spaces and big skies.'],
+    ['city', 'City Photography', 'Streets, skylines and the city after dark.'],
+  ] },
+  { id: 'graphics', label: 'Graphic Design', short: 'Graphics', sub: 'Social graphics, posters and branding.', cols: [2, 3, 3], subs: [
+    ['logos', 'Logos', 'Marks and identities.'],
+    ['thumbnails', 'Thumbnails', 'Click-worthy covers for video.'],
+    ['graphics', 'Graphics', 'Posters, stat cards and social graphics.'],
+  ] },
+  { id: 'about', label: 'About', page: true },
 ];
 const $ = (s) => document.querySelector(s);
 const grid = $('#grid'), lb = $('#lb'), stage = $('#lb-stage');
@@ -10,7 +29,10 @@ let manifest, site = {}, cat, list = [], idx = 0;
 
 const esc = (s = '') => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const srcset = (it) => it.widths.map((w) => `${it.base}-${w}.webp ${w}w`).join(', ');
-const biggest = (it) => `${it.base}-${it.widths[it.widths.length - 1]}.webp`;
+const biggest = (it) => `${it.base}-${[...it.widths].filter((w) => w <= 1600).pop() || it.widths[0]}.webp`; // fallback/preload size (larger ones come via srcset)
+const items = (c) => manifest.categories[c.id] || [];
+const countSub = (c, id) => items(c).filter((i) => i.sub === id).length;
+const CHEV = '<svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 async function init() {
   const [m, s] = await Promise.all([
@@ -24,32 +46,78 @@ async function init() {
   if (site.instagram) links.push(`<a href="https://instagram.com/${esc(site.instagram)}" rel="noopener" target="_blank">Instagram</a>`);
   $('#contact').innerHTML = links.join('');
 
-  $('#tabs').innerHTML = CATS.map((c) =>
-    `<a class="tab" role="tab" href="#${c.id}" data-id="${c.id}">${c.label}<small>${manifest.categories[c.id].length || ''}</small></a>`).join('');
+  $('#tabs').innerHTML = CATS.map((c) => {
+    const label = c.short ? `<span class="lg">${c.label}</span><span class="sm">${c.short}</span>` : c.label;
+    const count = c.page ? '' : `<small>${items(c).length || ''}</small>`;
+    const menu = c.subs ? `<div class="menu" id="menu-${c.id}">` +
+      `<a href="#${c.id}" data-cat="${c.id}">All ${c.label}<small>${items(c).length}</small></a><hr>` +
+      c.subs.map(([id, name]) => `<a href="#${c.id}/${id}" data-cat="${c.id}" data-sub="${id}">${name}<small>${countSub(c, id)}</small></a>`).join('') + '</div>' : '';
+    return `<div class="nav-item"><a class="tab" aria-label="${c.label}" href="#${c.id}" data-id="${c.id}"${c.subs ? ` aria-haspopup="true" aria-controls="menu-${c.id}"` : ''}>${label}${count}${c.subs ? CHEV : ''}</a>${menu}</div>`;
+  }).join('');
+  // Close a dropdown after choosing from it, and on Escape
+  $('#tabs').addEventListener('click', (e) => {
+    const item = e.target.closest('.menu a') && e.target.closest('.nav-item');
+    if (!item) return;
+    document.activeElement.blur();
+    item.classList.add('closed');
+    item.addEventListener('mouseleave', () => item.classList.remove('closed'), { once: true });
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.open) document.activeElement.blur(); });
   addEventListener('hashchange', route);
   route();
 }
 
 function route() {
-  const id = location.hash.slice(1);
-  const first = CATS.find((c) => manifest.categories[c.id].length) || CATS[0];
-  show(CATS.find((c) => c.id === id) || first, !!id);
+  const [id, sub] = location.hash.slice(1).split('/');
+  const first = CATS.find((c) => !c.page && items(c).length) || CATS[0];
+  const c = CATS.find((x) => x.id === id) || first;
+  show(c, c.subs && c.subs.find((s) => s[0] === sub) ? sub : '', !!id);
 }
 
-function show(c, scroll) {
+function showAbout() {
+  $('#about-role').textContent = site.role || '';
+  $('#about-bio').innerHTML = (site.bio || []).map((p) => `<p>${esc(p)}</p>`).join('');
+  const links = [];
+  if (site.email) links.push(`<a class="btn" href="mailto:${esc(site.email)}">Get in touch</a>`);
+  if (site.instagram) links.push(`<a class="btn ghost" href="https://instagram.com/${esc(site.instagram)}" rel="noopener" target="_blank">Instagram</a>`);
+  $('#about-links').innerHTML = links.join('');
+}
+
+function show(c, sub, scroll) {
   cat = c;
-  list = manifest.categories[c.id];
-  document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.id === c.id));
-  $('#heading').textContent = c.label;
-  $('#sub').textContent = c.sub;
-  document.title = `${c.label} — ${site.name || 'Portfolio'}`;
+  const subInfo = sub ? c.subs.find((s) => s[0] === sub) : null;
+  list = c.page ? [] : items(c).filter((i) => !sub || i.sub === sub);
+  document.querySelectorAll('.tab').forEach((t) => t.toggleAttribute('aria-current', t.dataset.id === c.id));
+  document.querySelectorAll('.menu a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.cat === c.id && (a.dataset.sub || '') === sub));
+  const page = !!c.page;
+  $('#about').hidden = !page;
+  document.querySelector('.intro').hidden = page;
+  grid.hidden = page;
+  $('#chips').hidden = page || !c.subs;
+  const title = subInfo ? `${subInfo[1]} · ${c.label}` : c.label;
+  document.title = `${title} — ${site.name || 'Portfolio'}`;
+  if (page) {
+    $('#empty').hidden = true;
+    showAbout();
+    if (scroll) window.scrollTo({ top: 0 });
+    return;
+  }
+  const eyebrow = $('#eyebrow');
+  eyebrow.hidden = !subInfo;
+  eyebrow.innerHTML = subInfo ? `<a href="#${c.id}">${c.label}</a>` : '';
+  $('#heading').textContent = subInfo ? subInfo[1] : c.label;
+  $('#sub').textContent = subInfo ? subInfo[2] : c.sub;
+  $('#chips').innerHTML = c.subs ? [['', 'All', items(c).length], ...c.subs.map(([id, name]) => [id, name, countSub(c, id)])]
+    .map(([id, name, n]) => `<a href="#${c.id}${id ? '/' + id : ''}"${id === sub ? ' aria-current="true"' : ''}>${name}<small>${n}</small></a>`).join('') : '';
+  const on = $('#chips [aria-current]');
+  if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
   grid.style.setProperty('--cols-m', c.cols[0]);
   grid.style.setProperty('--cols-t', c.cols[1]);
   grid.style.setProperty('--cols-d', c.cols[2]);
   const sizes = `(min-width:1100px) ${100 / c.cols[2]}vw, (min-width:760px) ${100 / c.cols[1]}vw, ${100 / c.cols[0]}vw`;
 
   $('#empty').hidden = list.length > 0;
-  $('#empty').textContent = `${c.label} work is coming soon.`;
+  $('#empty').textContent = `${subInfo ? subInfo[1] : c.label} work is coming soon.`;
   grid.innerHTML = list.map((it, i) => {
     const ar = `${it.w} / ${it.h}`;
     if (it.type === 'image') {
@@ -58,9 +126,10 @@ function show(c, scroll) {
         `<img src="${it.base}-${it.widths[0]}.webp" srcset="${srcset(it)}" sizes="${sizes}" width="${it.w}" height="${it.h}" alt="${esc(it.title)}" ` +
         `${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></button>`;
     }
-    const poster = it.poster || (it.youtube ? `https://i.ytimg.com/vi/${it.youtube}/maxresdefault.jpg` : '');
-    const media = poster
-      ? `<img src="${esc(poster)}" alt="" loading="lazy" decoding="async">`
+    const media = it.base
+      ? `<img src="${it.base}-${it.widths[0]}.webp" srcset="${srcset(it)}" sizes="${sizes}" width="1280" height="720" alt="" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+      : it.poster
+      ? `<img src="${esc(it.poster)}" alt="" loading="lazy" decoding="async">`
       : it.src ? `<video src="${esc(it.src)}#t=0.5" preload="metadata" muted playsinline></video>` : '';
     return `<button class="tile vid" style="--ar:${ar}" data-i="${i}" aria-label="Play ${esc(it.title || 'video')}">${media}<span class="play"></span><span class="cap">${esc(it.title || '')}</span></button>`;
   }).join('');

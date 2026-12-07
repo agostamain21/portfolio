@@ -17,3 +17,9 @@ Original full-size files are git-ignored; only the optimized `media/` output is 
 
 ## Workflow
 `main` is the live version. Make each change on a branch (`git switch -c feature/name`), preview it, then merge via pull request. To undo, revert the merge or reset to an earlier commit/tag.
+
+## Subsections
+Each tab's dropdown/pills are defined at the top of `js/app.js` (`CATS`). To put an item in a subsection:
+- Images: add `"file name.jpg": "subsection-id"` under the tab in `content/assign.json`.
+- Videos: set `"sub": "subsection-id"` on its entry in `content/videos.json`.
+Then run `npm run build:media`. Subsection ids: video = corporate, social, interviews, hype, promotional; photo = real-estate, portraits, landscape, city; drone = photo, video; graphics = logos, thumbnails, graphics.

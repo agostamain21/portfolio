@@ -10,20 +10,34 @@
 <meta property="og:description" content="Video, drone, photography and graphic design work.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Cpath d='M9 22V10h7a3.5 3.5 0 0 1 0 7H9m7 0a3.5 3.5 0 0 1 0 5H9' fill='none' stroke='%238ab4ff' stroke-width='2.2'/%3E%3C/svg%3E">
 <link rel="preload" href="media/manifest.json" as="fetch" crossorigin>
+<link rel="preload" href="css/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#" id="brand" aria-label="Home">BEN AGOSTA</a>
-  <nav class="tabs" id="tabs" role="tablist" aria-label="Portfolio sections"></nav>
+  <nav class="tabs" id="tabs" aria-label="Portfolio sections"></nav>
 </header>
 
 <main id="main">
   <section class="intro">
+    <p class="eyebrow" id="eyebrow" hidden></p>
     <h1 id="heading"></h1>
     <p id="sub"></p>
   </section>
-  <div class="grid" id="grid" role="tabpanel"></div>
+  <section class="about" id="about" hidden>
+    <img class="about-photo" src="media/about/ben-agosta-1000.webp"
+         srcset="media/about/ben-agosta-600.webp 600w, media/about/ben-agosta-1000.webp 1000w"
+         sizes="(min-width:760px) 40vw, 100vw" width="1000" height="1250" alt="Portrait of Ben Agosta" decoding="async">
+    <div class="about-text">
+      <p class="about-role" id="about-role"></p>
+      <h2>Ben Agosta</h2>
+      <div id="about-bio"></div>
+      <div class="about-links" id="about-links"></div>
+    </div>
+  </section>
+  <nav class="chips" id="chips" aria-label="Subsections" hidden></nav>
+  <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden></p>
   <noscript><p class="empty">Please enable JavaScript to view the portfolio.</p></noscript>
 </main>
