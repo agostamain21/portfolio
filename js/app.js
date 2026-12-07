@@ -78,8 +78,8 @@ function route() {
 function showAbout() {
   $('#about-role').textContent = site.role || '';
   $('#about-bio').innerHTML = (site.bio || []).map((p) => `<p>${esc(p)}</p>`).join('');
-  const links = [];
-  if (site.email) links.push(`<a class="btn" href="mailto:${esc(site.email)}">Get in touch</a>`);
+  const links = ['<a class="btn" href="#contact">Contact me</a>'];
+  if (site.email) links.push(`<a class="btn ghost" href="mailto:${esc(site.email)}">Email</a>`);
   if (site.instagram) links.push(`<a class="btn ghost" href="https://instagram.com/${esc(site.instagram)}" rel="noopener" target="_blank">Instagram</a>`);
   $('#about-links').innerHTML = links.join('');
 }
