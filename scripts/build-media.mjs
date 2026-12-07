@@ -26,6 +26,10 @@ const readJSON = (p, fallback) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync
 
 const order = readJSON(path.join(ROOT, 'content', 'order.json'), {});
 const videos = readJSON(path.join(ROOT, 'content', 'videos.json'), []);
+// Subsection per image: content/assign.json maps file name -> subsection id, per tab.
+// Anything not listed gets the tab's default below (undefined = shown only under "All").
+const assign = readJSON(path.join(ROOT, 'content', 'assign.json'), {});
+const DEFAULT_SUB = { graphics: 'graphics', drone: 'photo' };
 const manifest = { categories: { video: [], drone: [], photo: [], graphics: [] } };
 
 for (const [cat, folder] of Object.entries(SOURCES)) {
@@ -57,7 +61,8 @@ for (const [cat, folder] of Object.entries(SOURCES)) {
     }
     const { dominant } = await sharp(src).resize(32).stats();
     const color = `rgb(${dominant.r},${dominant.g},${dominant.b})`;
-    manifest.categories[cat].push({ type: 'image', title: title(file), base, widths, w, h, color });
+    const sub = (assign[cat] || {})[file] || DEFAULT_SUB[cat];
+    manifest.categories[cat].push({ type: 'image', title: title(file), base, widths, w, h, color, sub });
   }
 }
 
@@ -77,6 +82,7 @@ const VW = [480, 960, 1280];
 for (const v of videos) {
   if (!manifest.categories[v.category]) continue;
   const item = { type: 'video', w: 1920, h: 1080, ...v };
+  if (!item.sub && v.category === 'drone') item.sub = 'video';
   if (v.youtube && !v.poster) {
     const base = `media/${v.category}/yt-${v.youtube.replace(/[^A-Za-z0-9_-]/g, '')}`;
     const widths = VW.filter((w) => fs.existsSync(path.join(ROOT, `${base}-${w}.webp`)));
