@@ -240,3 +240,9 @@ main { flex: 1; width: 100%; max-width: 1800px; margin: 0 auto; padding: 0 var(-
 @media (max-width: 760px) { .contact { grid-template-columns: 1fr; } .form .btn { justify-self: stretch; } }
 @media (max-width: 700px) { .tab { font-size: 10.5px; letter-spacing: .03em; } }
 @media (min-width: 701px) and (max-width: 1040px) { .tab { padding: 10px 7px; letter-spacing: .06em; } .tab::after { left: 7px; right: 7px; } .brand { letter-spacing: .2em; } }
+
+/* Longer bio: keep the portrait in view beside the text on desktop */
+@media (min-width: 761px) {
+  .about { align-items: start; }
+  .about-photo { position: sticky; top: calc(var(--nav-h) + 24px); }
+}
