@@ -1,0 +1,13 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:media": "node scripts/build-media.mjs",
+    "dev": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

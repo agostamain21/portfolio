@@ -1,0 +1,19 @@
+# Portfolio website
+
+Static, dependency-free site (HTML/CSS/vanilla JS). Tabs: Video, Drone, Photo, Graphic Design.
+
+## Adding work
+1. Drop images into the source folders next to this file: `VIDEO/` (poster images), `DRONE PHOTO/`, `PHOTO/`, `GRAPHICS/`.
+2. Run `npm install` once, then `npm run build:media`. This creates optimized responsive WebP files and `media/manifest.json`.
+3. Videos: add entries to `content/videos.json`, e.g.
+   `{ "category": "video", "title": "Reel", "youtube": "VIDEO_ID" }` (or `"vimeo": "ID"`, or `"src": "media/video/clip.mp4", "poster": "media/video/clip.jpg"`). `category` can be `video` or `drone`.
+4. Reorder: list filenames in `content/order.json`, e.g. `{ "graphics": ["big ten championship graphic.jpg"] }`.
+5. Name, email and Instagram live in `content/site.json`.
+
+## Preview
+`npm run dev` then open http://localhost:5173
+
+Original full-size files are git-ignored; only the optimized `media/` output is committed.
+
+## Workflow
+`main` is the live version. Make each change on a branch (`git switch -c feature/name`), preview it, then merge via pull request. To undo, revert the merge or reset to an earlier commit/tag.

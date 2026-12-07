@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ben Agosta — Video, Drone, Photo & Graphic Design</title>
+<meta name="description" content="Portfolio of video, drone, photography and graphic design work.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="Ben Agosta — Portfolio">
+<meta property="og:description" content="Video, drone, photography and graphic design work.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Cpath d='M9 22V10h7a3.5 3.5 0 0 1 0 7H9m7 0a3.5 3.5 0 0 1 0 5H9' fill='none' stroke='%238ab4ff' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="preload" href="media/manifest.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" id="brand" aria-label="Home">BEN AGOSTA</a>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Portfolio sections"></nav>
+</header>
+
+<main id="main">
+  <section class="intro">
+    <h1 id="heading"></h1>
+    <p id="sub"></p>
+  </section>
+  <div class="grid" id="grid" role="tabpanel"></div>
+  <p class="empty" id="empty" hidden></p>
+  <noscript><p class="empty">Please enable JavaScript to view the portfolio.</p></noscript>
+</main>
+
+<footer class="foot">
+  <span id="copy"></span>
+  <span id="contact"></span>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Media viewer">
+  <button class="lb-btn lb-close" id="lb-close" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">&#8249;</button>
+  <button class="lb-btn lb-next" id="lb-next" aria-label="Next">&#8250;</button>
+  <div class="lb-stage" id="lb-stage"></div>
+  <div class="lb-count" id="lb-count"></div>
+</dialog>
+
+<script src="js/app.js" type="module"></script>
+</body>
+</html>
