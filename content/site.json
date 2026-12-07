@@ -10,7 +10,7 @@
     "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio, nec facilisis nisl ultricies vitae. Integer ac lectus sed nibh pharetra rhoncus, at luctus justo viverra."
   ],
   "form": {
-    "endpoint": "",
-    "accessKey": ""
+    "endpoint": "https://api.web3forms.com/submit",
+    "accessKey": "c5d80320-14b0-42ca-a36c-46e5ee17dcf0"
   }
 }
