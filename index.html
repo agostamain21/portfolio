@@ -25,7 +25,7 @@
     <h1 id="heading"></h1>
     <p id="sub"></p>
   </section>
-  <section class="about" id="about" hidden>
+  <section class="about" id="about" data-page="about" hidden>
     <img class="about-photo" src="media/about/ben-agosta-1000.webp"
          srcset="media/about/ben-agosta-600.webp 600w, media/about/ben-agosta-1000.webp 1000w"
          sizes="(min-width:760px) 40vw, 100vw" width="1000" height="1250" alt="Portrait of Ben Agosta" decoding="async">
@@ -35,6 +35,43 @@
       <div id="about-bio"></div>
       <div class="about-links" id="about-links"></div>
     </div>
+  </section>
+  <section class="contact" id="contact-view" data-page="contact" hidden>
+    <div class="contact-intro">
+      <p class="eyebrow">Contact</p>
+      <h1>Let&rsquo;s make something.</h1>
+      <p>Have a video, drone shoot, photo project or design in mind? Tell me a little about it and I&rsquo;ll get back to you.</p>
+      <ul class="contact-list">
+        <li>Video &amp; editing</li>
+        <li>Drone photo &amp; video</li>
+        <li>Photography &amp; real estate</li>
+        <li>Graphic design &amp; branding</li>
+      </ul>
+      <div class="about-links" id="contact-links"></div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
+      </div>
+      <div class="field">
+        <label for="f-service">What do you need?</label>
+        <select id="f-service" name="service">
+          <option>Video</option><option>Drone</option><option>Photography</option><option>Graphic design</option><option>Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-message">Message</label>
+        <textarea id="f-message" name="message" rows="6" required maxlength="5000"></textarea>
+      </div>
+      <input type="checkbox" name="botcheck" id="f-bot" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" id="f-send">Send message</button>
+      <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
+    </form>
   </section>
   <nav class="chips" id="chips" aria-label="Subsections" hidden></nav>
   <div class="grid" id="grid"></div>
