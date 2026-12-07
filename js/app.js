@@ -13,6 +13,8 @@ const CATS = [
   { id: 'photo', label: 'Photo', sub: 'Portraits, spaces and the city.', cols: [2, 2, 3], subs: [
     ['real-estate', 'Real Estate', 'Listings shot to sell the space.'],
     ['portraits', 'Portraits', 'People, in good light.'],
+    ['engagement', 'Engagement', 'Couples, the story before the big day.'],
+    ['wedding', 'Wedding', 'The day, the details and the people.'],
     ['landscape', 'Landscape', 'Open spaces and big skies.'],
     ['city', 'City Photography', 'Streets, skylines and the city after dark.'],
   ] },
