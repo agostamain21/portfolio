@@ -1,7 +1,7 @@
-node_modules/
+/node_modules/
 # Original full-size source files (the site uses the optimized copies in media/)
-DRONE PHOTO/
-GRAPHICS/
-PHOTO/
-VIDEO/
+/DRONE PHOTO/
+/GRAPHICS/
+/PHOTO/
+/VIDEO/
 .claude/settings.local.json
