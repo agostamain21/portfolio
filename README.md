@@ -23,3 +23,9 @@ Each tab's dropdown/pills are defined at the top of `js/app.js` (`CATS`). To put
 - Images: add `"file name.jpg": "subsection-id"` under the tab in `content/assign.json`.
 - Videos: set `"sub": "subsection-id"` on its entry in `content/videos.json`.
 Then run `npm run build:media`. Subsection ids: video = corporate, social, interviews, hype, promotional; photo = real-estate, portraits, landscape, city; drone = photo, video; graphics = logos, thumbnails, graphics.
+
+## Contact form
+The Contact tab posts JSON to a form service, which emails you each message. Set it in `content/site.json` under `form`:
+- **Web3Forms** (free): get an access key at web3forms.com (they email it to you), then set `"endpoint": "https://api.web3forms.com/submit"` and `"accessKey": "<your key>"`. The key is safe to publish and does not reveal your email address.
+- **Formspree**: `"endpoint": "https://formspree.io/f/<form id>"`, leave `accessKey` empty.
+Until `endpoint` is set, the form shows "The contact form is not connected yet." A hidden honeypot field blocks most bots.

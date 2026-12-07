@@ -22,6 +22,7 @@ const CATS = [
     ['graphics', 'Graphics', 'Posters, stat cards and social graphics.'],
   ] },
   { id: 'about', label: 'About', page: true },
+  { id: 'contact', label: 'Contact', page: true },
 ];
 const $ = (s) => document.querySelector(s);
 const grid = $('#grid'), lb = $('#lb'), stage = $('#lb-stage');
@@ -83,6 +84,44 @@ function showAbout() {
   $('#about-links').innerHTML = links.join('');
 }
 
+function showContact() {
+  const links = [];
+  if (site.instagram) links.push(`<a class="btn ghost" href="https://instagram.com/${esc(site.instagram)}" rel="noopener" target="_blank">Instagram</a>`);
+  $('#contact-links').innerHTML = links.join('');
+}
+
+/* Contact form: posts JSON to the form service set in content/site.json -> form.endpoint */
+const form = $('#form'), statusEl = $('#f-status'), sendBtn = $('#f-send');
+const say = (msg, kind = '') => { statusEl.textContent = msg; statusEl.dataset.kind = kind; };
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  if (d.botcheck) return; // honeypot: real people never tick this hidden box
+  if (!d.name.trim() || !d.message.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim())) {
+    form.querySelectorAll('input[required], textarea[required]').forEach((f) => f.toggleAttribute('aria-invalid', !f.checkValidity() || !f.value.trim()));
+    return say('Please fill in your name, a valid email and a message.', 'error');
+  }
+  const cfg = site.form || {};
+  if (!cfg.endpoint) return say('The contact form is not connected yet.', 'error');
+  sendBtn.disabled = true; say('Sending…');
+  const subject = `Portfolio inquiry: ${d.service} — ${d.name.trim()}`;
+  try {
+    const res = await fetch(cfg.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...(cfg.accessKey ? { access_key: cfg.accessKey } : {}), name: d.name.trim(), email: d.email.trim(), service: d.service, message: d.message.trim(), subject, _subject: subject, from_name: 'Portfolio website', botcheck: '' }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok || body.success === false || body.success === 'false') throw new Error(body.message || res.status);
+    form.reset();
+    form.querySelectorAll('[aria-invalid]').forEach((f) => f.removeAttribute('aria-invalid'));
+    say('Thanks! Your message was sent. I\u2019ll reply soon.', 'ok');
+  } catch (err) {
+    say('Sorry, that didn\u2019t send. Please try again in a moment.', 'error');
+  } finally { sendBtn.disabled = false; }
+});
+form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
+
 function show(c, sub, scroll) {
   cat = c;
   const subInfo = sub ? c.subs.find((s) => s[0] === sub) : null;
@@ -90,7 +129,7 @@ function show(c, sub, scroll) {
   document.querySelectorAll('.tab').forEach((t) => t.toggleAttribute('aria-current', t.dataset.id === c.id));
   document.querySelectorAll('.menu a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.cat === c.id && (a.dataset.sub || '') === sub));
   const page = !!c.page;
-  $('#about').hidden = !page;
+  document.querySelectorAll('[data-page]').forEach((el) => { el.hidden = el.dataset.page !== c.id; });
   document.querySelector('.intro').hidden = page;
   grid.hidden = page;
   $('#chips').hidden = page || !c.subs;
@@ -98,7 +137,8 @@ function show(c, sub, scroll) {
   document.title = `${title} — ${site.name || 'Portfolio'}`;
   if (page) {
     $('#empty').hidden = true;
-    showAbout();
+    if (c.id === 'about') showAbout();
+    if (c.id === 'contact') showContact();
     if (scroll) window.scrollTo({ top: 0 });
     return;
   }
