@@ -2,7 +2,8 @@ const CATS = [
   { id: 'video',    label: 'Video',          sub: 'Films, edits and motion work.', cols: [1, 2, 2] },
   { id: 'drone',    label: 'Drone',          sub: 'Aerial photography and cinematography.', cols: [1, 2, 2] },
   { id: 'photo',    label: 'Photo',          sub: 'Portraits, events and moments in between.', cols: [2, 2, 3] },
-  { id: 'graphics', label: 'Graphic Design', sub: 'Social graphics, posters and branding.', cols: [2, 3, 3] },
+  { id: 'graphics', label: 'Graphic Design', short: 'Graphics', sub: 'Social graphics, posters and branding.', cols: [2, 3, 3] },
+  { id: 'about',    label: 'About', page: true },
 ];
 const $ = (s) => document.querySelector(s);
 const grid = $('#grid'), lb = $('#lb'), stage = $('#lb-stage');
@@ -25,21 +26,41 @@ async function init() {
   $('#contact').innerHTML = links.join('');
 
   $('#tabs').innerHTML = CATS.map((c) =>
-    `<a class="tab" role="tab" href="#${c.id}" data-id="${c.id}">${c.label}<small>${manifest.categories[c.id].length || ''}</small></a>`).join('');
+    `<a class="tab" role="tab" aria-label="${c.label}" href="#${c.id}" data-id="${c.id}">${c.short ? `<span class="lg">${c.label}</span><span class="sm">${c.short}</span>` : c.label}${c.page ? '' : `<small>${manifest.categories[c.id].length || ''}</small>`}</a>`).join('');
   addEventListener('hashchange', route);
   route();
 }
 
 function route() {
   const id = location.hash.slice(1);
-  const first = CATS.find((c) => manifest.categories[c.id].length) || CATS[0];
+  const first = CATS.find((c) => !c.page && manifest.categories[c.id].length) || CATS[0];
   show(CATS.find((c) => c.id === id) || first, !!id);
+}
+
+function showAbout() {
+  $('#about-role').textContent = site.role || '';
+  $('#about-bio').innerHTML = (site.bio || []).map((p) => `<p>${esc(p)}</p>`).join('');
+  const links = [];
+  if (site.email) links.push(`<a class="btn" href="mailto:${esc(site.email)}">Get in touch</a>`);
+  if (site.instagram) links.push(`<a class="btn ghost" href="https://instagram.com/${esc(site.instagram)}" rel="noopener" target="_blank">Instagram</a>`);
+  $('#about-links').innerHTML = links.join('');
 }
 
 function show(c, scroll) {
   cat = c;
-  list = manifest.categories[c.id];
+  list = c.page ? [] : manifest.categories[c.id];
   document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.id === c.id));
+  const page = !!c.page;
+  $('#about').hidden = !page;
+  document.querySelector('.intro').hidden = page;
+  grid.hidden = page;
+  if (page) {
+    document.title = `${c.label} — ${site.name || 'Portfolio'}`;
+    $('#empty').hidden = true;
+    showAbout();
+    if (scroll) window.scrollTo({ top: 0 });
+    return;
+  }
   $('#heading').textContent = c.label;
   $('#sub').textContent = c.sub;
   document.title = `${c.label} — ${site.name || 'Portfolio'}`;
