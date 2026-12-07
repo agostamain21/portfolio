@@ -7,13 +7,15 @@ import sharp from 'sharp';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'media');
 const WIDTHS = [480, 960, 1600];
+const BIG = { photo: 2400, drone: 2400 }; // extra large size for photography (used by the lightbox on big/retina screens)
 
-// Tab id -> source folder (put new images in these folders, then run the build)
+// Tab id -> source folder(s) next to this project (put new images in them, then run the build).
+// Each folder can also carry a default subsection (see DEFAULT_SUB below).
 const SOURCES = {
-  video: 'VIDEO',
-  drone: 'DRONE PHOTO',
-  photo: 'PHOTO',
-  graphics: 'GRAPHICS',
+  video: ['VIDEO'],
+  drone: ['DRONE PHOTO'],
+  photo: ['PHOTO', 'REAL ESTATE', 'ROME BEST'],
+  graphics: ['GRAPHICS', 'DESIGNS'],
 };
 const IMG = /\.(jpe?g|png|webp|tiff?|avif)$/i;
 
@@ -29,28 +31,46 @@ const videos = readJSON(path.join(ROOT, 'content', 'videos.json'), []);
 // Subsection per image: content/assign.json maps file name -> subsection id, per tab.
 // Anything not listed gets the tab's default below (undefined = shown only under "All").
 const assign = readJSON(path.join(ROOT, 'content', 'assign.json'), {});
-const DEFAULT_SUB = { graphics: 'graphics', drone: 'photo' };
+// Default subsection by tab, or by source folder (folder wins). Override per file in assign.json; use "hide" to skip a file.
+const DEFAULT_SUB = { graphics: 'graphics', drone: 'photo', 'REAL ESTATE': 'real-estate', 'ROME BEST': 'city', DESIGNS: 'logos' };
+// Camera/phone file names and anything with a long number (street addresses, IDs) get a generic alt text instead
+const GENERIC = /^(IMG|DJI|DSC|PXL)|[0-9]{5,}/i;
 const manifest = { categories: { video: [], drone: [], photo: [], graphics: [] } };
 
-for (const [cat, folder] of Object.entries(SOURCES)) {
-  const dir = path.join(ROOT, folder);
-  if (!fs.existsSync(dir)) continue;
-  const files = fs.readdirSync(dir).filter((f) => IMG.test(f));
-  const pinned = order[cat] || [];
-  files.sort((a, b) => {
-    const ia = pinned.indexOf(a), ib = pinned.indexOf(b);
-    if (ia !== -1 || ib !== -1) return (ia === -1 ? 1e9 : ia) - (ib === -1 ? 1e9 : ib);
-    return a.localeCompare(b, undefined, { numeric: true });
-  });
+for (const [cat, folders] of Object.entries(SOURCES)) {
+  const entries = [];
+  for (const folder of folders) {
+    const d = path.join(ROOT, folder);
+    if (!fs.existsSync(d)) continue;
+    const fs_ = fs.readdirSync(d).filter((f) => IMG.test(f));
+    const pinned = order[cat] || [];
+    fs_.sort((a, b) => {
+      const ia = pinned.indexOf(a), ib = pinned.indexOf(b);
+      if (ia !== -1 || ib !== -1) return (ia === -1 ? 1e9 : ia) - (ib === -1 ? 1e9 : ib);
+      return a.localeCompare(b, undefined, { numeric: true });
+    });
+    for (const f of fs_) entries.push({ file: f, folder, dir: d });
+  }
+  if (!entries.length) continue;
   fs.mkdirSync(path.join(OUT, cat), { recursive: true });
+  const used = new Set();
+  let n = 0;
 
-  for (const file of files) {
+  for (const { file, folder, dir } of entries) {
+    const sub = (assign[cat] || {})[file] || DEFAULT_SUB[folder] || DEFAULT_SUB[cat];
+    if (sub === 'hide') { console.log('  skipped (hidden)', file); continue; }
+    n++;
     const src = path.join(dir, file);
-    const base = `media/${cat}/${slug(file)}`;
+    let name = slug(file);
+    if (used.has(name)) name += '-' + slug(folder);
+    used.add(name);
+    const base = `media/${cat}/${name}`;
     const meta = await sharp(src).rotate().metadata();
     const { width: w, height: h } = meta.orientation > 4 ? { width: meta.height, height: meta.width } : meta;
-    const widths = WIDTHS.filter((x) => x < w);
-    if (!widths.includes(Math.min(w, 1600))) widths.push(Math.min(w, 1600));
+    const sizes = BIG[cat] ? [...WIDTHS, BIG[cat]] : WIDTHS;
+    const widths = sizes.filter((x) => x < w);
+    const top = Math.min(w, BIG[cat] || 1600);
+    if (!widths.includes(top)) widths.push(top);
     const srcTime = fs.statSync(src).mtimeMs;
 
     for (const width of widths) {
@@ -61,8 +81,7 @@ for (const [cat, folder] of Object.entries(SOURCES)) {
     }
     const { dominant } = await sharp(src).resize(32).stats();
     const color = `rgb(${dominant.r},${dominant.g},${dominant.b})`;
-    const sub = (assign[cat] || {})[file] || DEFAULT_SUB[cat];
-    manifest.categories[cat].push({ type: 'image', title: title(file), base, widths, w, h, color, sub });
+    manifest.categories[cat].push({ type: 'image', title: GENERIC.test(file) ? `Photograph ${n}` : title(file), base, widths, w, h, color, sub });
   }
 }
 

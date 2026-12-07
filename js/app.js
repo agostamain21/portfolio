@@ -29,7 +29,7 @@ let manifest, site = {}, cat, list = [], idx = 0;
 
 const esc = (s = '') => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const srcset = (it) => it.widths.map((w) => `${it.base}-${w}.webp ${w}w`).join(', ');
-const biggest = (it) => `${it.base}-${it.widths[it.widths.length - 1]}.webp`;
+const biggest = (it) => `${it.base}-${[...it.widths].filter((w) => w <= 1600).pop() || it.widths[0]}.webp`; // fallback/preload size (larger ones come via srcset)
 const items = (c) => manifest.categories[c.id] || [];
 const countSub = (c, id) => items(c).filter((i) => i.sub === id).length;
 const CHEV = '<svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';

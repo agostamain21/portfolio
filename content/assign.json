@@ -8,6 +8,17 @@
     "7-1-24 almost killed.png": "thumbnails",
     "BCIC MIAMI.jpg": "thumbnails",
     "BCIC-DETROIT-TEST.png": "thumbnails",
-    "richard cantarella.jpg": "thumbnails"
+    "richard cantarella.jpg": "thumbnails",
+    "website example.png": "graphics",
+    "KEN LEE PNG.png": "hide"
+  },
+  "photo": {
+    "IMG_9695_v1.JPG": "landscape",
+    "IMG_9737_v1.JPG": "landscape",
+    "IMG_9742_v1.JPG": "landscape",
+    "IMG_9744_v1.JPG": "landscape",
+    "IMG_9751_v1.JPG": "landscape",
+    "IMG_9759_v1.JPG": "landscape",
+    "IMG_9943_v1.JPG": "landscape"
   }
 }
