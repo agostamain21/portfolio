@@ -14,7 +14,7 @@ const BIG = { photo: 2400, drone: 2400 }; // extra large size for photography (u
 const SOURCES = {
   video: ['VIDEO'],
   drone: ['DRONE PHOTO'],
-  photo: ['PHOTO', 'REAL ESTATE', 'ROME BEST'],
+  photo: ['PHOTO', 'REAL ESTATE', 'ROME BEST', 'ENGAGEMENT', 'WEDDING'],
   graphics: ['GRAPHICS', 'DESIGNS'],
 };
 const IMG = /\.(jpe?g|png|webp|tiff?|avif)$/i;
@@ -32,7 +32,7 @@ const videos = readJSON(path.join(ROOT, 'content', 'videos.json'), []);
 // Anything not listed gets the tab's default below (undefined = shown only under "All").
 const assign = readJSON(path.join(ROOT, 'content', 'assign.json'), {});
 // Default subsection by tab, or by source folder (folder wins). Override per file in assign.json; use "hide" to skip a file.
-const DEFAULT_SUB = { graphics: 'graphics', drone: 'photo', 'REAL ESTATE': 'real-estate', 'ROME BEST': 'city', DESIGNS: 'logos' };
+const DEFAULT_SUB = { graphics: 'graphics', drone: 'photo', 'REAL ESTATE': 'real-estate', 'ROME BEST': 'city', ENGAGEMENT: 'engagement', WEDDING: 'wedding', DESIGNS: 'logos' };
 // Camera/phone file names and anything with a long number (street addresses, IDs) get a generic alt text instead
 const GENERIC = /^(IMG|DJI|DSC|PXL)|[0-9]{5,}/i;
 const manifest = { categories: { video: [], drone: [], photo: [], graphics: [] } };
