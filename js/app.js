@@ -5,6 +5,8 @@ const CATS = [
     ['interviews', 'Interviews', 'Sit-downs and conversations.'],
     ['hype', 'Hype', 'High-energy tributes and highlight films.'],
     ['promotional', 'Promotional', 'Commercials, promos and intros.'],
+    ['events', 'Events', 'Recaps and highlights from live events.'],
+    ['news', 'News', 'News features and broadcast-style edits.'],
   ] },
   { id: 'drone', label: 'Drone', sub: 'Aerial photography and cinematography.', cols: [1, 2, 2], subs: [
     ['photo', 'Photo', 'Aerial stills.'],
