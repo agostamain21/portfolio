@@ -4,9 +4,10 @@ const CATS = [
     ['social', 'Social Media', 'Short-form and vertical content built for feeds.'],
     ['interviews', 'Interviews', 'Sit-downs and conversations.'],
     ['hype', 'Hype', 'High-energy tributes and highlight films.'],
-    ['promotional', 'Promotional', 'Commercials, promos and intros.'],
+    ['promotional', 'Promotional', 'Commercials and promos.'],
     ['events', 'Events', 'Recaps and highlights from live events.'],
     ['news', 'News', 'News features and broadcast-style edits.'],
+    ['motion', 'Motion Graphics', 'Intros, outros and wipes.'],
   ] },
   { id: 'drone', label: 'Drone', sub: 'Aerial photography and cinematography.', cols: [1, 2, 2], subs: [
     ['photo', 'Photo', 'Aerial stills.'],
