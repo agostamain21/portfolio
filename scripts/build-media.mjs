@@ -17,6 +17,9 @@ const SOURCES = {
   photo: ['PHOTO', 'REAL ESTATE', 'ROME BEST', 'ENGAGEMENT', 'WEDDING', 'HEAD SHOTS', 'MODELING', 'CITY'],
   graphics: ['GRAPHICS', 'DESIGNS', 'THUMBNAILS'],
 };
+// Folder of hand-picked favorites per tab. A copy of a photo that is already in a source folder
+// marks that photo as featured (it is not added twice). A leading two-digit number sets the order.
+const FEATURED = { photo: 'FEATURED PHOTOS' };
 const IMG = /\.(jpe?g|png|webp|tiff?|avif)$/i;
 
 const slug = (s) => s.toLowerCase().replace(/\.[^.]+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -51,17 +54,30 @@ for (const [cat, folders] of Object.entries(SOURCES)) {
     });
     for (const f of fs_) entries.push({ file: f, folder, dir: d });
   }
+  const picks = path.join(ROOT, FEATURED[cat] || '');
+  if (FEATURED[cat] && fs.existsSync(picks)) {
+    const files = fs.readdirSync(picks).filter((f) => IMG.test(f)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    files.forEach((f, i) => {
+      const plain = f.replace(/^\d{2} /, '');
+      const data = fs.readFileSync(path.join(picks, f));
+      // same content first (survives renaming), then same file name
+      const match = entries.find((e) => { const p = path.join(e.dir, e.file); return fs.statSync(p).size === data.length && fs.readFileSync(p).equals(data); })
+        || entries.find((e) => e.file.toLowerCase() === plain.toLowerCase());
+      if (match) match.featured = i + 1;
+      else entries.push({ file: f, folder: FEATURED[cat], dir: picks, featured: i + 1 });
+    });
+  }
   if (!entries.length) continue;
   fs.mkdirSync(path.join(OUT, cat), { recursive: true });
   const used = new Set();
   let n = 0;
 
-  for (const { file, folder, dir } of entries) {
+  for (const { file, folder, dir, featured } of entries) {
     const sub = (assign[cat] || {})[file] || DEFAULT_SUB[folder] || DEFAULT_SUB[cat];
     if (sub === 'hide') { console.log('  skipped (hidden)', file); continue; }
     n++;
     const src = path.join(dir, file);
-    let name = slug(file);
+    let name = slug(folder === FEATURED[cat] ? file.replace(/^\d{2} /, '') : file);
     if (used.has(name)) name += '-' + slug(folder);
     used.add(name);
     const base = `media/${cat}/${name}`;
@@ -81,7 +97,7 @@ for (const [cat, folders] of Object.entries(SOURCES)) {
     }
     const { dominant } = await sharp(src).resize(32).stats();
     const color = `rgb(${dominant.r},${dominant.g},${dominant.b})`;
-    manifest.categories[cat].push({ type: 'image', title: GENERIC.test(file) ? `Photograph ${n}` : title(file), base, widths, w, h, color, sub });
+    manifest.categories[cat].push({ type: 'image', title: GENERIC.test(file) ? `Photograph ${n}` : title(file), base, widths, w, h, color, sub, featured });
   }
 }
 
