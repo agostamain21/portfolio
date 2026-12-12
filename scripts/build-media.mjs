@@ -19,7 +19,7 @@ const SOURCES = {
 };
 // Folder of hand-picked favorites per tab. A copy of a photo that is already in a source folder
 // marks that photo as featured (it is not added twice). A leading two-digit number sets the order.
-const FEATURED = { photo: 'FEATURED PHOTOS' };
+const FEATURED = { photo: 'FEATURED PHOTOS', graphics: 'FEATURED GRAPHIC DESIGN' };
 const IMG = /\.(jpe?g|png|webp|tiff?|avif)$/i;
 
 const slug = (s) => s.toLowerCase().replace(/\.[^.]+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
