@@ -14,6 +14,7 @@ const CATS = [
     ['photo', 'Photo', 'Aerial stills.'],
   ] },
   { id: 'photo', label: 'Photo', sub: 'People, spaces and the city.', cols: [2, 2, 3], subs: [
+    ['featured', 'Featured', 'A few of my best.'],
     ['real-estate', 'Real Estate', 'Listings shot to sell the space.'],
     ['modeling', 'Modeling', 'Portfolio shoots with people in front of the lens.'],
     ['head-shots', 'Head Shots', 'Clean, professional portraits.'],
@@ -192,6 +193,8 @@ function show(c, sub, scroll) {
   cat = c;
   const subInfo = sub ? c.subs.find((s) => s[0] === sub) : null;
   list = c.page ? [] : items(c).filter((i) => !sub || inSub(i, sub));
+  // Featured photos carry their position from the Featured folder; featured videos keep their own order
+  if (sub === 'featured') list.sort((a, b) => (typeof a.featured === 'number' ? a.featured : 0) - (typeof b.featured === 'number' ? b.featured : 0));
   document.querySelectorAll('.tab').forEach((t) => t.toggleAttribute('aria-current', t.dataset.id === c.id));
   document.querySelectorAll('.menu a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.cat === c.id && (a.dataset.sub || '') === sub));
   const page = !!c.page;

@@ -32,6 +32,10 @@ Until `endpoint` is set, the form shows "The contact form is not connected yet."
 
 Any image you put in the `CITY/` folder goes to City Photography the next time you run `npm run build:media`. No other setup is needed.
 
+## Featured photos
+
+Copy favorites into the `FEATURED PHOTOS/` folder and run `npm run build:media`. They appear under Photo, Featured, and stay in their own sections. Keep the original file names; add a two-digit number and a space in front (`01 DOWNTOWN-1.jpg`) to set the order.
+
 ## Home page
 
 Edit `content/site.json` under `home`: `hero` (the large image), `covers` (one image per section tile), `stats` and `intro`. Images are given as their path in `media/` without the size, for example `media/drone/ren-cen-drone`. Featured work is the first four videos marked `"featured": true` in `content/videos.json`.
