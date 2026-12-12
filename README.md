@@ -22,7 +22,7 @@ Original full-size files are git-ignored; only the optimized `media/` output is 
 Each tab's dropdown/pills are defined at the top of `js/app.js` (`CATS`). To put an item in a subsection:
 - Images: add `"file name.jpg": "subsection-id"` under the tab in `content/assign.json`.
 - Videos: set `"sub": "subsection-id"` on its entry in `content/videos.json`.
-Then run `npm run build:media`. Subsection ids: video = social, corporate, interviews, promotional, events, news, motion (add `"featured": true` to a video to list it under Featured as well); photo = real-estate, portraits, engagement, wedding, landscape, city; drone = photo, video; graphics = logos, thumbnails, graphics.
+Then run `npm run build:media`. Subsection ids: video = social, corporate, interviews, promotional, events, news, motion (add `"featured": true` to a video to list it under Featured as well); photo = real-estate, portraits, head-shots, engagement, wedding, landscape, city; drone = photo, video; graphics = logos, thumbnails, graphics.
 
 ## Contact form
 The Contact tab posts JSON to a form service, which emails you each message. Set it in `content/site.json` under `form`:
