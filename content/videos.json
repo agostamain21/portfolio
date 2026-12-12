@@ -9,13 +9,15 @@
     "category": "video",
     "title": "Detroit Lions Playoffs Hype Video | 2023 Wild Card",
     "sub": "social",
-    "youtube": "RsvwFptmBOo"
+    "youtube": "RsvwFptmBOo",
+    "featured": true
   },
   {
     "category": "video",
     "title": "Nike Style Commercial | Michigan State Football",
     "sub": "promotional",
-    "youtube": "fVLB3ph87FY"
+    "youtube": "fVLB3ph87FY",
+    "featured": true
   },
   {
     "category": "video",
@@ -27,13 +29,15 @@
     "category": "video",
     "title": "Spartan Strong | An Emotional Tribute To The Shooting Victims At Michigan State University",
     "sub": "social",
-    "youtube": "gmvZYmnNEMk"
+    "youtube": "gmvZYmnNEMk",
+    "featured": true
   },
   {
     "category": "video",
     "title": "The TRUTH About Jimmy Hoffa | Interview with Former FBI Agent Greg Stejskal",
     "sub": "interviews",
-    "youtube": "4vytSwsptaI"
+    "youtube": "4vytSwsptaI",
+    "featured": true
   },
   {
     "category": "video",
@@ -123,7 +127,8 @@
     "category": "video",
     "title": "Detroit Historical Museum News Feature",
     "sub": "news",
-    "youtube": "hEB8WW7_B-I"
+    "youtube": "hEB8WW7_B-I",
+    "featured": true
   },
   {
     "category": "video",
