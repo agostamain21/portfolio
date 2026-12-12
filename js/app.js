@@ -1,10 +1,9 @@
 const CATS = [
   { id: 'video', label: 'Video', sub: 'Films, edits and motion work.', cols: [1, 2, 2], subs: [
+    ['social', 'Social Media', 'Vertical, short-form and high-energy edits built for feeds.'],
     ['corporate', 'Corporate', 'Brand, training and business films.'],
-    ['social', 'Social Media', 'Short-form and vertical content built for feeds.'],
-    ['interviews', 'Interviews', 'Sit-downs and conversations.'],
-    ['hype', 'Hype', 'High-energy tributes and highlight films.'],
-    ['promotional', 'Promotional', 'Commercials and promos.'],
+    ['interviews', 'Interviews/Podcasts', 'Sit-downs, podcasts and conversations.'],
+    ['promotional', 'Ads/Promotionals', 'Ads, commercials and promos.'],
     ['events', 'Events', 'Recaps and highlights from live events.'],
     ['news', 'News', 'News features and broadcast-style edits.'],
     ['motion', 'Motion Graphics', 'Intros, outros and wipes.'],
