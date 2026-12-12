@@ -30,6 +30,8 @@ The Contact tab posts JSON to a form service, which emails you each message. Set
 - **Formspree**: `"endpoint": "https://formspree.io/f/<form id>"`, leave `accessKey` empty.
 Until `endpoint` is set, the form shows "The contact form is not connected yet." A hidden honeypot field blocks most bots.
 
+Any image you put in the `CITY/` folder goes to City Photography the next time you run `npm run build:media`. No other setup is needed.
+
 ## Home page
 
 Edit `content/site.json` under `home`: `hero` (the large image), `covers` (one image per section tile), `stats` and `intro`. Images are given as their path in `media/` without the size, for example `media/drone/ren-cen-drone`. Featured work is the first four videos marked `"featured": true` in `content/videos.json`.
