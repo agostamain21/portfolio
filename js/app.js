@@ -1,6 +1,7 @@
 const CATS = [
   { id: 'video', label: 'Video', sub: 'Films, edits and motion work.', cols: [1, 2, 2], subs: [
-    ['social', 'Social Media', 'Vertical, short-form and high-energy edits built for feeds.'],
+    ['featured', 'Featured', 'A few of my best.'],
+    ['social', 'Social Media','Vertical, short-form and high-energy edits built for feeds.'],
     ['corporate', 'Corporate', 'Brand, training and business films.'],
     ['interviews', 'Interviews/Podcasts', 'Sit-downs, podcasts and conversations.'],
     ['promotional', 'Ads/Promotionals', 'Ads, commercials and promos.'],
@@ -36,7 +37,9 @@ const esc = (s = '') => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;'
 const srcset = (it) => it.widths.map((w) => `${it.base}-${w}.webp ${w}w`).join(', ');
 const biggest = (it) => `${it.base}-${[...it.widths].filter((w) => w <= 1600).pop() || it.widths[0]}.webp`; // fallback/preload size (larger ones come via srcset)
 const items = (c) => manifest.categories[c.id] || [];
-const countSub = (c, id) => items(c).filter((i) => i.sub === id).length;
+// "featured" is a flag, so a featured item also stays in its own subsection
+const inSub = (i, id) => (id === 'featured' ? !!i.featured : i.sub === id);
+const countSub = (c, id) => items(c).filter((i) => inSub(i, id)).length;
 const CHEV = '<svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 async function init() {
@@ -129,7 +132,7 @@ form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
 function show(c, sub, scroll) {
   cat = c;
   const subInfo = sub ? c.subs.find((s) => s[0] === sub) : null;
-  list = c.page ? [] : items(c).filter((i) => !sub || i.sub === sub);
+  list = c.page ? [] : items(c).filter((i) => !sub || inSub(i, sub));
   document.querySelectorAll('.tab').forEach((t) => t.toggleAttribute('aria-current', t.dataset.id === c.id));
   document.querySelectorAll('.menu a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.cat === c.id && (a.dataset.sub || '') === sub));
   const page = !!c.page;
