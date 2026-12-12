@@ -24,6 +24,7 @@ const CATS = [
     ['city', 'City Photography', 'Streets, skylines and the city after dark.'],
   ] },
   { id: 'graphics', label: 'Graphic Design', short: 'Graphics', sub: 'Social graphics, posters and branding.', cols: [2, 3, 3], subs: [
+    ['featured', 'Featured', 'A few of my best.'],
     ['graphics', 'Graphics', 'Posters, stat cards and social graphics.'],
     ['logos', 'Logos', 'Marks and identities.'],
     ['thumbnails', 'Thumbnails', 'Click-worthy covers for video.'],
@@ -193,7 +194,7 @@ function show(c, sub, scroll) {
   cat = c;
   const subInfo = sub ? c.subs.find((s) => s[0] === sub) : null;
   list = c.page ? [] : items(c).filter((i) => !sub || inSub(i, sub));
-  // Featured photos carry their position from the Featured folder; featured videos keep their own order
+  // Featured images carry their position from the Featured folder; featured videos keep their own order
   if (sub === 'featured') list.sort((a, b) => (typeof a.featured === 'number' ? a.featured : 0) - (typeof b.featured === 'number' ? b.featured : 0));
   document.querySelectorAll('.tab').forEach((t) => t.toggleAttribute('aria-current', t.dataset.id === c.id));
   document.querySelectorAll('.menu a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.cat === c.id && (a.dataset.sub || '') === sub));

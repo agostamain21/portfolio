@@ -32,9 +32,9 @@ Until `endpoint` is set, the form shows "The contact form is not connected yet."
 
 Any image you put in the `CITY/` folder goes to City Photography the next time you run `npm run build:media`. No other setup is needed.
 
-## Featured photos
+## Featured photos and designs
 
-Copy favorites into the `FEATURED PHOTOS/` folder and run `npm run build:media`. They appear under Photo, Featured, and stay in their own sections. Keep the original file names; add a two-digit number and a space in front (`01 DOWNTOWN-1.jpg`) to set the order.
+Copy favorites into the `FEATURED PHOTOS/` folder and run `npm run build:media`. They appear under Photo, Featured, and stay in their own sections. `FEATURED GRAPHIC DESIGN/` does the same for Graphic Design, Featured. Keep the original file names; add a two-digit number and a space in front (`01 DOWNTOWN-1.jpg`) to set the order.
 
 ## Home page
 
