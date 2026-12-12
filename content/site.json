@@ -14,5 +14,34 @@
   "form": {
     "endpoint": "https://api.web3forms.com/submit",
     "accessKey": "c5d80320-14b0-42ca-a36c-46e5ee17dcf0"
+  },
+  "home": {
+    "hero": "media/drone/ren-cen-drone",
+    "heroAlt": "Drone view of the Renaissance Center in downtown Detroit at sunset",
+    "covers": {
+      "video": "media/video/yt-J1ho-qzmwjI",
+      "drone": "media/drone/detroit-drone-thumb",
+      "photo": "media/photo/img-9597-v1",
+      "graphics": "media/graphics/mooch-thumb"
+    },
+    "stats": [
+      [
+        "7+",
+        "Years shooting and editing"
+      ],
+      [
+        "62K+",
+        "Subscribers on Original Gangsters News"
+      ],
+      [
+        "12M+",
+        "Views on Original Gangsters News"
+      ],
+      [
+        "Licensed",
+        "Commercial drone pilot"
+      ]
+    ],
+    "intro": "I’m a Detroit-based videographer, photographer, graphic designer, podcast producer and commercial drone pilot. Over the past seven years, I’ve shot, produced and edited hundreds of videos, from video podcasts to company training films."
   }
 }

@@ -29,6 +29,8 @@ const CATS = [
   { id: 'about', label: 'About', page: true },
   { id: 'contact', label: 'Contact', page: true },
 ];
+// The home page is reached from the name in the header, so it has no tab of its own
+const HOME = { id: 'home', label: 'Home', page: true };
 const $ = (s) => document.querySelector(s);
 const grid = $('#grid'), lb = $('#lb'), stage = $('#lb-stage');
 let manifest, site = {}, cat, list = [], idx = 0;
@@ -77,9 +79,42 @@ async function init() {
 
 function route() {
   const [id, sub] = location.hash.slice(1).split('/');
-  const first = CATS.find((c) => !c.page && items(c).length) || CATS[0];
-  const c = CATS.find((x) => x.id === id) || first;
+  const c = CATS.find((x) => x.id === id) || HOME;
   show(c, c.subs && c.subs.find((s) => s[0] === sub) ? sub : '', !!id);
+}
+
+/* Home page. Images, stats and intro text come from content/site.json -> home */
+function showHome() {
+  const home = site.home || {};
+  const all = Object.values(manifest.categories).flat();
+  const find = (base) => all.find((i) => i.base === base);
+
+  const hero = find(home.hero), heroImg = $('#hero-img');
+  if (hero && !heroImg.getAttribute('src')) {
+    heroImg.sizes = '100vw';
+    heroImg.srcset = srcset(hero);
+    heroImg.src = biggest(hero);
+    heroImg.alt = home.heroAlt || hero.title;
+  }
+  $('#hero-role').textContent = site.role || '';
+
+  // Featured work plays right here, in the same viewer as the galleries
+  list = all.filter((i) => i.featured).slice(0, 4);
+  const box = $('#home-featured');
+  box.innerHTML = list.map((it, i) => tile(it, i, '(min-width:760px) 50vw, 100vw')).join('');
+  fadeIn(box);
+
+  $('#home-cats').innerHTML = CATS.filter((c) => !c.page).map((c) => {
+    const cover = find((home.covers || {})[c.id]) || items(c).find((i) => i.base);
+    const img = cover ? `<img src="${cover.base}-${cover.widths[0]}.webp" srcset="${srcset(cover)}" sizes="(min-width:900px) 25vw, 50vw" alt="" loading="lazy" decoding="async">` : '';
+    return `<a class="cat-card" href="#${c.id}">${img}<span>${c.label}</span></a>`;
+  }).join('');
+  fadeIn($('#home-cats'));
+
+  $('#home-stats').innerHTML = (home.stats || []).map(([big, small]) => `<li><strong>${esc(big)}</strong><span>${esc(small)}</span></li>`).join('');
+  $('#home-intro').textContent = home.intro || '';
+  const face = $('#teaser-img');
+  if (!face.getAttribute('src')) face.src = 'media/about/ben-agosta-600.webp';
 }
 
 function showAbout() {
@@ -129,6 +164,29 @@ form.addEventListener('submit', async (e) => {
 });
 form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
 
+function tile(it, i, sizes) {
+  const ar = `${it.w} / ${it.h}`;
+  if (it.type === 'image') {
+    const eager = i < 2;
+    return `<button class="tile" style="--ar:${ar};background:${it.color}" data-i="${i}" aria-label="View ${esc(it.title)}">` +
+      `<img src="${it.base}-${it.widths[0]}.webp" srcset="${srcset(it)}" sizes="${sizes}" width="${it.w}" height="${it.h}" alt="${esc(it.title)}" ` +
+      `${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></button>`;
+  }
+  const media = it.base
+    ? `<img src="${it.base}-${it.widths[0]}.webp" srcset="${srcset(it)}" sizes="${sizes}" width="1280" height="720" alt="" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+    : it.poster
+    ? `<img src="${esc(it.poster)}" alt="" loading="lazy" decoding="async">`
+    : it.src ? `<video src="${esc(it.src)}#t=0.5" preload="metadata" muted playsinline></video>` : '';
+  return `<button class="tile vid" style="--ar:${ar}" data-i="${i}" aria-label="Play ${esc(it.title || 'video')}">${media}<span class="play"></span><span class="cap">${esc(it.title || '')}</span></button>`;
+}
+
+function fadeIn(root) {
+  root.querySelectorAll('img, video').forEach((el) => {
+    const on = () => el.classList.add('on');
+    if (el.complete || el.readyState > 1) on(); else { el.addEventListener('load', on, { once: true }); el.addEventListener('loadeddata', on, { once: true }); el.addEventListener('error', on, { once: true }); }
+  });
+}
+
 function show(c, sub, scroll) {
   cat = c;
   const subInfo = sub ? c.subs.find((s) => s[0] === sub) : null;
@@ -141,9 +199,10 @@ function show(c, sub, scroll) {
   grid.hidden = page;
   $('#chips').hidden = page || !c.subs;
   const title = subInfo ? `${subInfo[1]} · ${c.label}` : c.label;
-  document.title = `${title} — ${site.name || 'Portfolio'}`;
+  document.title = c.id === 'home' ? `${site.name || 'Portfolio'} — Video, Drone, Photo & Graphic Design` : `${title} — ${site.name || 'Portfolio'}`;
   if (page) {
     $('#empty').hidden = true;
+    if (c.id === 'home') showHome();
     if (c.id === 'about') showAbout();
     if (c.id === 'contact') showContact();
     if (scroll) window.scrollTo({ top: 0 });
@@ -165,32 +224,15 @@ function show(c, sub, scroll) {
 
   $('#empty').hidden = list.length > 0;
   $('#empty').textContent = `${subInfo ? subInfo[1] : c.label} work is coming soon.`;
-  grid.innerHTML = list.map((it, i) => {
-    const ar = `${it.w} / ${it.h}`;
-    if (it.type === 'image') {
-      const eager = i < 2;
-      return `<button class="tile" style="--ar:${ar};background:${it.color}" data-i="${i}" aria-label="View ${esc(it.title)}">` +
-        `<img src="${it.base}-${it.widths[0]}.webp" srcset="${srcset(it)}" sizes="${sizes}" width="${it.w}" height="${it.h}" alt="${esc(it.title)}" ` +
-        `${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></button>`;
-    }
-    const media = it.base
-      ? `<img src="${it.base}-${it.widths[0]}.webp" srcset="${srcset(it)}" sizes="${sizes}" width="1280" height="720" alt="" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
-      : it.poster
-      ? `<img src="${esc(it.poster)}" alt="" loading="lazy" decoding="async">`
-      : it.src ? `<video src="${esc(it.src)}#t=0.5" preload="metadata" muted playsinline></video>` : '';
-    return `<button class="tile vid" style="--ar:${ar}" data-i="${i}" aria-label="Play ${esc(it.title || 'video')}">${media}<span class="play"></span><span class="cap">${esc(it.title || '')}</span></button>`;
-  }).join('');
-  grid.querySelectorAll('img, video').forEach((el) => {
-    const on = () => el.classList.add('on');
-    if (el.complete || el.readyState > 1) on(); else { el.addEventListener('load', on, { once: true }); el.addEventListener('loadeddata', on, { once: true }); el.addEventListener('error', on, { once: true }); }
-  });
+  grid.innerHTML = list.map((it, i) => tile(it, i, sizes)).join('');
+  fadeIn(grid);
   if (scroll) window.scrollTo({ top: 0 });
 }
 
-grid.addEventListener('click', (e) => {
+[grid, $('#home-featured')].forEach((el) => el.addEventListener('click', (e) => {
   const t = e.target.closest('.tile');
   if (t) open(+t.dataset.i);
-});
+}));
 
 /* Lightbox */
 function render() {
