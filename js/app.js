@@ -13,9 +13,9 @@ const CATS = [
     ['video', 'Video', 'Aerial footage.'],
     ['photo', 'Photo', 'Aerial stills.'],
   ] },
-  { id: 'photo', label: 'Photo', sub: 'Portraits, spaces and the city.', cols: [2, 2, 3], subs: [
+  { id: 'photo', label: 'Photo', sub: 'People, spaces and the city.', cols: [2, 2, 3], subs: [
     ['real-estate', 'Real Estate', 'Listings shot to sell the space.'],
-    ['portraits', 'Portraits', 'People, in good light.'],
+    ['modeling', 'Modeling', 'Portfolio shoots with people in front of the lens.'],
     ['head-shots', 'Head Shots', 'Clean, professional portraits.'],
     ['engagement', 'Engagement', 'Couples, the story before the big day.'],
     ['wedding', 'Wedding', 'The day, the details and the people.'],
