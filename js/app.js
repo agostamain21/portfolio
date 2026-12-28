@@ -2,11 +2,11 @@ const CATS = [
   { id: 'video', label: 'Video', sub: 'Films, edits and motion work.', cols: [1, 2, 2], subs: [
     ['featured', 'Featured', 'A few of my best.'],
     ['social', 'Social Media/YouTube', 'Edits for social feeds and YouTube, from short vertical clips to full-length videos.'],
-    ['corporate', 'Corporate', 'Brand, training and business films.'],
     ['interviews', 'Interviews/Podcasts', 'Sit-downs, podcasts and conversations.'],
     ['promotional', 'Ads/Promotionals', 'Ads, commercials and promos.'],
-    ['events', 'Events', 'Recaps and highlights from live events.'],
     ['news', 'News', 'News features and broadcast-style edits.'],
+    ['corporate', 'Corporate', 'Brand, training and business films.'],
+    ['events', 'Events', 'Recaps and highlights from live events.'],
     ['motion', 'Motion Graphics', 'Intros, outros and wipes.'],
   ] },
   { id: 'drone', label: 'Drone', sub: 'Aerial photography and cinematography.', cols: [1, 2, 2], subs: [
