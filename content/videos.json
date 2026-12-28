@@ -10,14 +10,13 @@
     "title": "Detroit Lions Playoffs Hype Video | 2023 Wild Card",
     "sub": "social",
     "youtube": "RsvwFptmBOo",
-    "featured": true
+    "featured": 1
   },
   {
     "category": "video",
     "title": "Nike Style Commercial | Michigan State Football",
     "sub": "promotional",
-    "youtube": "fVLB3ph87FY",
-    "featured": true
+    "youtube": "fVLB3ph87FY"
   },
   {
     "category": "video",
@@ -30,14 +29,13 @@
     "title": "Spartan Strong | An Emotional Tribute To The Shooting Victims At Michigan State University",
     "sub": "social",
     "youtube": "gmvZYmnNEMk",
-    "featured": true
+    "featured": 3
   },
   {
     "category": "video",
     "title": "The TRUTH About Jimmy Hoffa | Interview with Former FBI Agent Greg Stejskal",
     "sub": "interviews",
-    "youtube": "4vytSwsptaI",
-    "featured": true
+    "youtube": "4vytSwsptaI"
   },
   {
     "category": "video",
@@ -103,13 +101,15 @@
     "category": "video",
     "title": "Colorado Avalanche Win The 2022 Stanley Cup",
     "sub": "social",
-    "youtube": "4p4t6k8sxgA"
+    "youtube": "4p4t6k8sxgA",
+    "featured": 5
   },
   {
     "category": "video",
     "title": "Voiceover and Commercial Edit Example | Original Gangsters Members Only",
     "sub": "promotional",
-    "youtube": "Umb7PWYBu94"
+    "youtube": "Umb7PWYBu94",
+    "featured": 2
   },
   {
     "category": "video",
@@ -127,8 +127,7 @@
     "category": "video",
     "title": "Detroit Historical Museum News Feature",
     "sub": "news",
-    "youtube": "hEB8WW7_B-I",
-    "featured": true
+    "youtube": "hEB8WW7_B-I"
   },
   {
     "category": "video",
@@ -152,7 +151,8 @@
     "category": "drone",
     "title": "Beautiful Drone Footage of Lexington, MI",
     "sub": "video",
-    "youtube": "YnjK2Ey0ifU"
+    "youtube": "YnjK2Ey0ifU",
+    "featured": 6
   },
   {
     "category": "drone",
@@ -165,5 +165,12 @@
     "title": "Hunter’s Dream Drone Video",
     "sub": "video",
     "youtube": "zv9QLtu44TU"
+  },
+  {
+    "category": "video",
+    "title": "Detroit Tigers “Moneyball” Social Media Video",
+    "sub": "social",
+    "youtube": "hVR5C4JRMfw",
+    "featured": 7
   }
 ]
