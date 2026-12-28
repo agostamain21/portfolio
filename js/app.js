@@ -57,10 +57,7 @@ async function init() {
   ]);
   manifest = m; site = s;
   $('#copy').textContent = `© ${new Date().getFullYear()} ${site.name || ''}`;
-  const links = [];
-  if (site.email) links.push(`<a href="mailto:${esc(site.email)}">Email</a>`);
-  if (site.instagram) links.push(`<a href="https://instagram.com/${esc(site.instagram)}" rel="noopener" target="_blank">Instagram</a>`);
-  $('#contact').innerHTML = links.join('');
+  $('#contact').innerHTML = contactLinks().join('');
 
   $('#tabs').innerHTML = CATS.map((c) => {
     const label = c.short ? `<span class="lg">${c.label}</span><span class="sm">${c.short}</span>` : c.label;
@@ -123,19 +120,27 @@ function showHome() {
   if (!face.getAttribute('src')) face.src = 'media/about/ben-agosta-600.webp';
 }
 
+/* Email + social links from content/site.json (instagram may be a handle or a full URL) */
+function contactLinks(cls = '') {
+  const url = (v, base) => (/^https?:\/\//.test(v) ? v : base + v);
+  const c = cls ? ` class="${cls}"` : '';
+  const ext = ' rel="noopener" target="_blank"';
+  const out = [];
+  if (site.email) out.push(`<a${c} href="mailto:${esc(site.email)}">Email</a>`);
+  if (site.instagram) out.push(`<a${c} href="${esc(url(site.instagram, 'https://instagram.com/'))}"${ext}>Instagram</a>`);
+  if (site.facebook) out.push(`<a${c} href="${esc(url(site.facebook, 'https://facebook.com/'))}"${ext}>Facebook</a>`);
+  if (site.youtube) out.push(`<a${c} href="${esc(url(site.youtube, 'https://youtube.com/'))}"${ext}>YouTube</a>`);
+  return out;
+}
+
 function showAbout() {
   $('#about-role').textContent = site.role || '';
   $('#about-bio').innerHTML = (site.bio || []).map((p) => `<p>${esc(p)}</p>`).join('');
-  const links = ['<a class="btn" href="#contact">Contact me</a>'];
-  if (site.email) links.push(`<a class="btn ghost" href="mailto:${esc(site.email)}">Email</a>`);
-  if (site.instagram) links.push(`<a class="btn ghost" href="https://instagram.com/${esc(site.instagram)}" rel="noopener" target="_blank">Instagram</a>`);
-  $('#about-links').innerHTML = links.join('');
+  $('#about-links').innerHTML = ['<a class="btn" href="#contact">Contact me</a>', ...contactLinks('btn ghost')].join('');
 }
 
 function showContact() {
-  const links = [];
-  if (site.instagram) links.push(`<a class="btn ghost" href="https://instagram.com/${esc(site.instagram)}" rel="noopener" target="_blank">Instagram</a>`);
-  $('#contact-links').innerHTML = links.join('');
+  $('#contact-links').innerHTML = contactLinks('btn ghost').join('');
 }
 
 /* Contact form: posts JSON to the form service set in content/site.json -> form.endpoint */
