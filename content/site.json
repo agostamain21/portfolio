@@ -1,8 +1,8 @@
 {
   "name": "Ben Agosta",
   "tagline": "Video · Drone · Photo · Graphic Design",
-  "email": "",
-  "instagram": "",
+  "email": "bennijprod@gmail.com",
+  "instagram": "https://www.instagram.com/detroitphotoguy_/",
   "role": "Detroit · Videographer · Photographer · Drone Pilot · Designer",
   "bio": [
     "Hi, I’m Ben Agosta, a Detroit-based videographer, photographer, graphic designer, podcast producer and commercial drone pilot. Needless to say, I wear a lot of hats.",
@@ -43,5 +43,7 @@
       ]
     ],
     "intro": "I’m a Detroit-based videographer, photographer, graphic designer, podcast producer and commercial drone pilot. Over the past seven years, I’ve shot, produced and edited hundreds of videos, from video podcasts to company training films."
-  }
+  },
+  "facebook": "https://www.facebook.com/benagosta21",
+  "youtube": "https://www.youtube.com/@benjaminagosta"
 }

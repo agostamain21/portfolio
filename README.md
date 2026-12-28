@@ -8,7 +8,7 @@ Static, dependency-free site (HTML/CSS/vanilla JS). Tabs: Video, Drone, Photo, G
 3. Videos: add entries to `content/videos.json`, e.g.
    `{ "category": "video", "title": "Reel", "youtube": "VIDEO_ID" }` (or `"vimeo": "ID"`, or `"src": "media/video/clip.mp4", "poster": "media/video/clip.jpg"`). `category` can be `video` or `drone`.
 4. Reorder: list filenames in `content/order.json`, e.g. `{ "graphics": ["big ten championship graphic.jpg"] }`.
-5. Name, email and Instagram live in `content/site.json`.
+5. Name, email, Instagram, Facebook and YouTube links live in `content/site.json`.
 
 ## Preview
 `npm run dev` then open http://localhost:5173
