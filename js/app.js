@@ -42,9 +42,12 @@ const esc = (s = '') => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;'
 const srcset = (it) => it.widths.map((w) => `${it.base}-${w}.webp ${w}w`).join(', ');
 const biggest = (it) => `${it.base}-${[...it.widths].filter((w) => w <= 1600).pop() || it.widths[0]}.webp`; // fallback/preload size (larger ones come via srcset)
 const items = (c) => manifest.categories[c.id] || [];
+// Video > Featured also lists featured drone videos
+const pool = (c, id) => (id === 'featured' && c.id === 'video' ? [...items(c), ...(manifest.categories.drone || []).filter((i) => i.type === 'video')] : items(c));
+const rank = (i) => (typeof i.featured === 'number' ? i.featured : 0);
 // "featured" is a flag, so a featured item also stays in its own subsection
 const inSub = (i, id) => (id === 'featured' ? !!i.featured : i.sub === id);
-const countSub = (c, id) => items(c).filter((i) => inSub(i, id)).length;
+const countSub = (c, id) => pool(c, id).filter((i) => inSub(i, id)).length;
 const CHEV = '<svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 async function init() {
@@ -102,7 +105,7 @@ function showHome() {
   $('#hero-role').textContent = site.role || '';
 
   // Featured work plays right here, in the same viewer as the galleries
-  list = all.filter((i) => i.featured).slice(0, 4);
+  list = all.filter((i) => i.featured && i.type === 'video').sort((a, b) => rank(a) - rank(b)).slice(0, 4);
   const box = $('#home-featured');
   box.innerHTML = list.map((it, i) => tile(it, i, '(min-width:760px) 50vw, 100vw')).join('');
   fadeIn(box);
@@ -193,9 +196,9 @@ function fadeIn(root) {
 function show(c, sub, scroll) {
   cat = c;
   const subInfo = sub ? c.subs.find((s) => s[0] === sub) : null;
-  list = c.page ? [] : items(c).filter((i) => !sub || inSub(i, sub));
+  list = c.page ? [] : pool(c, sub).filter((i) => !sub || inSub(i, sub));
   // Featured images carry their position from the Featured folder; featured videos keep their own order
-  if (sub === 'featured') list.sort((a, b) => (typeof a.featured === 'number' ? a.featured : 0) - (typeof b.featured === 'number' ? b.featured : 0));
+  if (sub === 'featured') list.sort((a, b) => rank(a) - rank(b));
   document.querySelectorAll('.tab').forEach((t) => t.toggleAttribute('aria-current', t.dataset.id === c.id));
   document.querySelectorAll('.menu a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.cat === c.id && (a.dataset.sub || '') === sub));
   const page = !!c.page;
