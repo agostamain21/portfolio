@@ -1,6 +1,98 @@
 {
   "name": "Ben Agosta",
   "tagline": "Video · Drone · Photo · Graphic Design",
-  "email": "",
-  "instagram": ""
+  "email": "bennijprod@gmail.com",
+  "instagram": "https://www.instagram.com/detroitphotoguy_/",
+  "role": "Detroit · Videographer · Photographer · Drone Pilot · Designer",
+  "bio": [
+    "Hi, I’m Ben Agosta, a Detroit-based videographer, photographer, graphic designer, podcast producer and commercial drone pilot. Needless to say, I wear a lot of hats.",
+    "Over the past seven years, I’ve shot, produced and edited hundreds of videos, from video podcasts to company training films. In still photography, my specialty is real estate, but I’ve also shot weddings, engagements, portraits and models. As a licensed commercial drone pilot, I’ve captured video and stills for dozens of properties.",
+    "Alongside my freelance video business, I’m the producer, editor and co-owner of Original Gangsters News, a YouTube channel covering organized crime, past and present, around the world. In just over four years, my business partner Scott and I have grown it to more than 62,000 subscribers and 12 million views.",
+    "I’ve been fortunate to produce and shoot interviews with professional athletes like former NFL QB Michael Vick, authors and popular social media personalities. Meeting public figures is fun, but it’s not my favorite part of the job. I do this work because I’m an artist. I love creating something that serves a purpose and moves the people watching. Whether it’s a YouTube thumbnail or a wedding highlight reel, I bring everything I have to make something worth seeing.",
+    "To get in touch, fill out the contact form and I’ll reply as soon as I can. Thanks for visiting. I look forward to hearing from you."
+  ],
+  "form": {
+    "endpoint": "https://api.web3forms.com/submit",
+    "accessKey": "c5d80320-14b0-42ca-a36c-46e5ee17dcf0"
+  },
+  "home": {
+    "hero": "media/photo/img-7193-2",
+    "heroAlt": "American flags flying in front of the Renaissance Center in downtown Detroit",
+    "covers": {
+      "video": "media/video/yt-FMygLfD638c",
+      "drone": "media/drone/ren-cen-drone",
+      "photo": "media/photo/gabe-rayban-4",
+      "graphics": "media/graphics/msu-11-big-ten-titles"
+    },
+    "stats": [
+      [
+        "7+",
+        "Years shooting and editing"
+      ],
+      [
+        "62K+",
+        "Subscribers on Original Gangsters News"
+      ],
+      [
+        "12M+",
+        "Views on Original Gangsters News"
+      ],
+      [
+        "Licensed",
+        "Commercial drone pilot"
+      ]
+    ],
+    "intro": "I’m a Detroit-based videographer, photographer, graphic designer, podcast producer and commercial drone pilot. Over the past seven years, I’ve shot, produced and edited hundreds of videos, from video podcasts to company training films.",
+    "services": [
+      {
+        "title": "Video",
+        "link": "video",
+        "desc": "Production and editing, from social reels to full-length shows.",
+        "items": [
+          "Commercials and Ads",
+          "Social Media Reels and Promos",
+          "Interviews and Video Podcasts",
+          "YouTube Channel Editing",
+          "Corporate and Onboarding Videos",
+          "Event Coverage",
+          "Voiceovers"
+        ],
+        "note": "Producer and editor of Original Gangsters News, a YouTube channel with 62K+ subscribers."
+      },
+      {
+        "title": "Drone",
+        "link": "drone",
+        "desc": "Licensed commercial drone pilot.",
+        "items": [
+          "Aerial Video",
+          "Aerial Photography"
+        ]
+      },
+      {
+        "title": "Photo",
+        "link": "photo",
+        "desc": "People, spaces and events.",
+        "items": [
+          "Real Estate",
+          "Weddings and Engagements",
+          "Business and Corporate Headshots",
+          "Portraits: Family, Senior and Glamour",
+          "Events"
+        ]
+      },
+      {
+        "title": "Graphic Design",
+        "link": "graphics",
+        "desc": "Graphics built for feeds, channels and print.",
+        "items": [
+          "YouTube Thumbnails",
+          "Social Media Graphics",
+          "Logos and Business Cards",
+          "Event Posters"
+        ]
+      }
+    ]
+  },
+  "facebook": "https://www.facebook.com/benagosta21",
+  "youtube": "https://www.youtube.com/@benjaminagosta"
 }
