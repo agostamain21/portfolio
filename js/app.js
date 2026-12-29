@@ -109,7 +109,10 @@ function showHome() {
 
   $('#home-cats').innerHTML = CATS.filter((c) => !c.page).map((c) => {
     const cover = find((home.covers || {})[c.id]) || items(c).find((i) => i.base);
-    const img = cover ? `<img src="${cover.base}-${cover.widths[0]}.webp" srcset="${srcset(cover)}" sizes="(min-width:900px) 25vw, 50vw" alt="" loading="lazy" decoding="async">` : '';
+    // Cards are 4:5 crops (object-fit: cover), so a landscape image is shown at only ~45% of its width.
+    // Tell the browser the width it really needs, or it picks a size that gets stretched and looks soft.
+    const crop = cover ? Math.max(1, (cover.w / cover.h) / 0.8).toFixed(2) : 1;
+    const img = cover ? `<img src="${biggest(cover)}" srcset="${srcset(cover)}" sizes="(min-width:900px) calc(25vw * ${crop}), calc(50vw * ${crop})" alt="" loading="lazy" decoding="async">` : '';
     return `<a class="cat-card" href="#${c.id}">${img}<span>${c.label}</span></a>`;
   }).join('');
   fadeIn($('#home-cats'));
