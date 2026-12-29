@@ -4,26 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ben Agosta — Video, Drone, Photo & Graphic Design</title>
-<meta name="description" content="Portfolio of video, drone, photography and graphic design work.">
+<meta name="description" content="Ben Agosta is a Detroit-based videographer, photographer, drone pilot and graphic designer. Browse video, drone, photo and design work.">
 <meta name="theme-color" content="#0a0a0b">
-<meta property="og:title" content="Ben Agosta — Portfolio">
-<meta property="og:description" content="Video, drone, photography and graphic design work.">
+<link rel="canonical" href="https://benagosta.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ben Agosta">
+<meta property="og:url" content="https://benagosta.com/">
+<meta property="og:title" content="Ben Agosta — Video, Drone, Photo & Graphic Design">
+<meta property="og:description" content="Detroit-based videographer, photographer, drone pilot and graphic designer. Browse video, drone, photo and design work.">
+<meta property="og:image" content="https://benagosta.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portrait of Ben Agosta, Detroit videographer, photographer, drone pilot and designer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ben Agosta — Video, Drone, Photo & Graphic Design">
+<meta name="twitter:description" content="Detroit-based videographer, photographer, drone pilot and graphic designer.">
+<meta name="twitter:image" content="https://benagosta.com/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ben Agosta","url":"https://benagosta.com/","image":"https://benagosta.com/og-image.jpg","jobTitle":"Videographer, Photographer, Drone Pilot and Graphic Designer","homeLocation":{"@type":"Place","name":"Detroit, Michigan"},"sameAs":["https://www.instagram.com/detroitphotoguy_/","https://www.facebook.com/benagosta21","https://www.youtube.com/@benjaminagosta"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0b'/%3E%3Cpath d='M9 22V10h7a3.5 3.5 0 0 1 0 7H9m7 0a3.5 3.5 0 0 1 0 5H9' fill='none' stroke='%238ab4ff' stroke-width='2.2'/%3E%3C/svg%3E">
 <link rel="preload" href="media/manifest.json" as="fetch" crossorigin>
+<link rel="preload" href="css/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#" id="brand" aria-label="Home">BEN AGOSTA</a>
-  <nav class="tabs" id="tabs" role="tablist" aria-label="Portfolio sections"></nav>
+  <nav class="tabs" id="tabs" aria-label="Portfolio sections"></nav>
 </header>
 
 <main id="main">
   <section class="intro">
+    <p class="eyebrow" id="eyebrow" hidden></p>
     <h1 id="heading"></h1>
     <p id="sub"></p>
   </section>
-  <div class="grid" id="grid" role="tabpanel"></div>
+  <section class="home" id="home" data-page="home" hidden>
+    <div class="hero">
+      <img id="hero-img" alt="" decoding="async" fetchpriority="high">
+      <div class="hero-text">
+        <p class="about-role" id="hero-role"></p>
+        <h1>Ben Agosta</h1>
+        <p class="hero-line">Video, drone, photography and graphic design.</p>
+        <div class="about-links">
+          <a class="btn" href="#video">View my work</a>
+          <a class="btn ghost" href="#contact">Contact me</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-head">
+      <h2>Featured work</h2>
+      <a href="#video/featured">See all featured</a>
+    </div>
+    <div class="home-featured" id="home-featured"></div>
+
+    <div class="home-head"><h2>Explore</h2></div>
+    <div class="home-cats" id="home-cats"></div>
+
+    <div class="home-head"><h2>Services</h2><a href="#contact">Get a quote</a></div>
+    <div class="services" id="home-services"></div>
+
+    <ul class="stats" id="home-stats"></ul>
+
+    <div class="teaser">
+      <img id="teaser-img" alt="Portrait of Ben Agosta" width="600" height="750" loading="lazy" decoding="async">
+      <div>
+        <h2>Hi, I&rsquo;m Ben.</h2>
+        <p id="home-intro"></p>
+        <a class="btn ghost" href="#about">More about me</a>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Have a project in mind?</h2>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </section>
+  <section class="about" id="about" data-page="about" hidden>
+    <img class="about-photo" src="media/about/ben-agosta-1000.webp"
+         srcset="media/about/ben-agosta-600.webp 600w, media/about/ben-agosta-1000.webp 1000w"
+         sizes="(min-width:760px) 40vw, 100vw" width="1000" height="1250" alt="Portrait of Ben Agosta" decoding="async">
+    <div class="about-text">
+      <p class="about-role" id="about-role"></p>
+      <h2>Ben Agosta</h2>
+      <div id="about-bio"></div>
+      <div class="about-links" id="about-links"></div>
+    </div>
+  </section>
+  <section class="contact" id="contact-view" data-page="contact" hidden>
+    <div class="contact-intro">
+      <p class="eyebrow">Contact</p>
+      <h1>Let&rsquo;s make something.</h1>
+      <p>Have a video, drone shoot, photo project or design in mind? Tell me a little about it and I&rsquo;ll get back to you.</p>
+      <ul class="contact-list">
+        <li>Video &amp; editing</li>
+        <li>Drone photo &amp; video</li>
+        <li>Photography &amp; real estate</li>
+        <li>Graphic design &amp; branding</li>
+      </ul>
+      <div class="about-links" id="contact-links"></div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
+      </div>
+      <div class="field">
+        <label for="f-service">What do you need?</label>
+        <select id="f-service" name="service">
+          <option>Video</option><option>Drone</option><option>Photography</option><option>Graphic design</option><option>Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-message">Message</label>
+        <textarea id="f-message" name="message" rows="6" required maxlength="5000"></textarea>
+      </div>
+      <input type="checkbox" name="botcheck" id="f-bot" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" id="f-send">Send message</button>
+      <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <nav class="chips" id="chips" aria-label="Subsections" hidden></nav>
+  <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden></p>
   <noscript><p class="empty">Please enable JavaScript to view the portfolio.</p></noscript>
 </main>
