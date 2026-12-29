@@ -116,8 +116,7 @@ function showHome() {
 
   $('#home-services').innerHTML = (home.services || []).map((g) => {
     const li = g.items.map((x) => `<li>${esc(x)}</li>`).join('');
-    const more = g.link ? `<a class="svc-link" href="#${esc(g.link)}">See the work</a>` : '';
-    return `<section class="svc${g.inline ? ' svc-wide' : ''}"><h3>${esc(g.title)}</h3><ul>${li}</ul>${more}</section>`;
+    return `<section class="svc"><h3>${esc(g.title)}</h3>${g.desc ? `<p class="svc-desc">${esc(g.desc)}</p>` : ''}<ul>${li}</ul>${g.note ? `<p class="svc-note">${esc(g.note)}</p>` : ''}${g.link ? `<a class="svc-link" href="#${esc(g.link)}">See the work</a>` : ''}</section>`;
   }).join('');
   $('#home-stats').innerHTML = (home.stats || []).map(([big, small]) => `<li><strong>${esc(big)}</strong><span>${esc(small)}</span></li>`).join('');
   $('#home-intro').textContent = home.intro || '';
