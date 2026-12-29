@@ -42,7 +42,56 @@
         "Commercial drone pilot"
       ]
     ],
-    "intro": "I’m a Detroit-based videographer, photographer, graphic designer, podcast producer and commercial drone pilot. Over the past seven years, I’ve shot, produced and edited hundreds of videos, from video podcasts to company training films."
+    "intro": "I’m a Detroit-based videographer, photographer, graphic designer, podcast producer and commercial drone pilot. Over the past seven years, I’ve shot, produced and edited hundreds of videos, from video podcasts to company training films.",
+    "services": [
+      {
+        "title": "Photography",
+        "link": "photo",
+        "items": [
+          "Aerial (Drone) Photography",
+          "Real Estate",
+          "Business/Corporate Headshots",
+          "Family Portraits",
+          "High School Senior Pictures",
+          "Engagement Photos",
+          "Weddings",
+          "Events",
+          "Glamour"
+        ]
+      },
+      {
+        "title": "Videography & Video Editing",
+        "link": "video",
+        "items": [
+          "Interviews/Video Podcasts",
+          "Commercials/Ads",
+          "Social Media Reels",
+          "Social Media Promotionals",
+          "Corporate Onboarding Videos",
+          "Events",
+          "YouTube Channel Video Editing",
+          "Aerial (Drone) Videography"
+        ]
+      },
+      {
+        "title": "Graphic Design",
+        "link": "graphics",
+        "items": [
+          "Social Media Graphics (JPG, PNG)",
+          "Event Posters",
+          "YouTube Thumbnails",
+          "Logo Design",
+          "Business Card Design"
+        ]
+      },
+      {
+        "title": "Other",
+        "inline": true,
+        "items": [
+          "Voiceovers"
+        ]
+      }
+    ]
   },
   "facebook": "https://www.facebook.com/benagosta21",
   "youtube": "https://www.youtube.com/@benjaminagosta"
