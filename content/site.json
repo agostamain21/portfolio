@@ -45,50 +45,50 @@
     "intro": "I’m a Detroit-based videographer, photographer, graphic designer, podcast producer and commercial drone pilot. Over the past seven years, I’ve shot, produced and edited hundreds of videos, from video podcasts to company training films.",
     "services": [
       {
-        "title": "Photography",
-        "link": "photo",
+        "title": "Video",
+        "link": "video",
+        "desc": "Production and editing, from social reels to full-length shows.",
         "items": [
-          "Aerial (Drone) Photography",
-          "Real Estate",
-          "Business/Corporate Headshots",
-          "Family Portraits",
-          "High School Senior Pictures",
-          "Engagement Photos",
-          "Weddings",
-          "Events",
-          "Glamour"
+          "Commercials and Ads",
+          "Social Media Reels and Promos",
+          "Interviews and Video Podcasts",
+          "YouTube Channel Editing",
+          "Corporate and Onboarding Videos",
+          "Event Coverage",
+          "Voiceovers"
+        ],
+        "note": "Producer and editor of Original Gangsters News, a YouTube channel with 62K+ subscribers."
+      },
+      {
+        "title": "Drone",
+        "link": "drone",
+        "desc": "Licensed commercial drone pilot.",
+        "items": [
+          "Aerial Video",
+          "Aerial Photography"
         ]
       },
       {
-        "title": "Videography & Video Editing",
-        "link": "video",
+        "title": "Photo",
+        "link": "photo",
+        "desc": "People, spaces and events.",
         "items": [
-          "Interviews/Video Podcasts",
-          "Commercials/Ads",
-          "Social Media Reels",
-          "Social Media Promotionals",
-          "Corporate Onboarding Videos",
-          "Events",
-          "YouTube Channel Video Editing",
-          "Aerial (Drone) Videography"
+          "Real Estate",
+          "Weddings and Engagements",
+          "Business and Corporate Headshots",
+          "Portraits: Family, Senior and Glamour",
+          "Events"
         ]
       },
       {
         "title": "Graphic Design",
         "link": "graphics",
+        "desc": "Graphics built for feeds, channels and print.",
         "items": [
-          "Social Media Graphics (JPG, PNG)",
-          "Event Posters",
           "YouTube Thumbnails",
-          "Logo Design",
-          "Business Card Design"
-        ]
-      },
-      {
-        "title": "Other",
-        "inline": true,
-        "items": [
-          "Voiceovers"
+          "Social Media Graphics",
+          "Logos and Business Cards",
+          "Event Posters"
         ]
       }
     ]
